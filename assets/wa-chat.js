@@ -19,7 +19,7 @@
     '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></form>';
   document.body.appendChild(box);
   var body = box.querySelector('.mc-chat-body'), inputForm = box.querySelector('.mc-chat-input'), input = inputForm.querySelector('input');
-  var started = false, request = '';
+  var started = false, request = '', lastMode = null;
 
   function bubble(html, who) {
     var b = document.createElement('div');
@@ -41,7 +41,11 @@
     started = true;
     typing(function () {
       bubble('Hello and welcome to <b>MultiCare Foundation</b>! 👋<br>We are happy to hear from you.');
-      if (mode === 'directions') { typing(function () { bubble(DIRECTIONS); typing(ask); }); return; }
+      if (mode === 'directions') {
+        inputForm.hidden = true;
+        typing(function () { bubble(DIRECTIONS); typing(function () { bubble('We look forward to welcoming you! 😊 Safe journey.'); }); });
+        return;
+      }
       typing(ask);
     });
   }
@@ -89,7 +93,7 @@
     bubble('Opening WhatsApp… just press <b>Send</b> there and we will reply as soon as possible. 💬');
   }
 
-  function open(e) { e.preventDefault(); trigger = e.currentTarget; mode = trigger.getAttribute('data-wa-chat') || 'contact'; box.hidden = false; if (!started) start(); else if (!inputForm.hidden) input.focus(); }
+  function open(e) { e.preventDefault(); trigger = e.currentTarget; mode = trigger.getAttribute('data-wa-chat') || 'contact'; box.hidden = false; if (!started || mode !== lastMode) { body.innerHTML = ''; inputForm.hidden = false; lastMode = mode; start(); } else if (!inputForm.hidden) input.focus(); }
   function close() { box.hidden = true; trigger.focus({ preventScroll: true }); }
   [].forEach.call(triggers, function (t) { t.addEventListener('click', open); });
   box.querySelector('.mc-chat-x').addEventListener('click', close);
