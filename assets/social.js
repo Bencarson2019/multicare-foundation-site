@@ -12,3 +12,17 @@ var MC_SOCIAL = {
     else { a.title = 'Coming soon'; a.addEventListener('click', function (e) { e.preventDefault(); }); }
   });
 })();
+
+/* Email links: on computers open a Gmail "new message" window (no mail app needed);
+   on phones keep mailto: so the phone offers its email apps (Gmail opens directly if it is the default). */
+(function () {
+  var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    if (mobile) { a.removeAttribute('target'); return; }
+    var to = a.getAttribute('href').slice(7).split('?')[0];
+    a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to);
+    a.target = '_blank'; a.rel = 'noopener';
+    a.title = 'Email ' + to + ' with Gmail';
+  });
+  document.querySelectorAll('a[href^="tel:"]').forEach(function (a) { a.removeAttribute('target'); a.title = 'Call ' + a.textContent.trim(); });
+})();
