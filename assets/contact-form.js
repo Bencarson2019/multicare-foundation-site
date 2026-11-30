@@ -4,6 +4,7 @@
   var form = document.getElementById('mc-contact');
   if (!form) return;
   var status = form.querySelector('.mc-status');
+  try { var pre = new URLSearchParams(location.search).get('msg'); if (pre && !form.message.value) { form.message.value = pre; setTimeout(function () { form.scrollIntoView({ block: 'start' }); form.name.focus({ preventScroll: true }); }, 400); } } catch (x) {}
   var btn = form.querySelector('button[type=submit]');
   function say(t, cls) { status.textContent = t; status.className = 'mc-status ' + (cls || ''); }
   form.addEventListener('submit', function (e) {

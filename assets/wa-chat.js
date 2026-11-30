@@ -2,8 +2,10 @@
    request, then sends them to the contact form, or straight to WhatsApp if they are in a hurry. */
 (function () {
   var WHATSAPP = '237694465097';
-  var trigger = document.getElementById('mc-wa-direct');
-  if (!trigger) return;
+  var DIRECTIONS = '📍 <b>How to find us</b><br>Take a bike or drive to <b>Quarter 31, Mile 4 Bonadikombo – Limbe</b>. Stop at the <b>Quarter 31 signboard</b> and you will see the MultiCare facility on your <b>left</b>.';
+  var triggers = document.querySelectorAll('[data-wa-chat]');
+  if (!triggers.length) return;
+  var trigger = triggers[0], mode = 'contact';
 
   var box = document.createElement('div');
   box.className = 'mc-chat'; box.hidden = true;
@@ -39,14 +41,18 @@
     started = true;
     typing(function () {
       bubble('Hello and welcome to <b>MultiCare Foundation</b>! 👋<br>We are happy to hear from you.');
-      typing(function () {
+      if (mode === 'directions') { typing(function () { bubble(DIRECTIONS); typing(ask); }); return; }
+      typing(ask);
+    });
+  }
+  function ask() {
+      (function () {
         bubble('How can we help you today? Type your request below, or pick one:');
         var c = chips(['Book an appointment', 'Laboratory test', 'Ask a question', 'Something else'].map(function (l) {
           return { label: l, go: function () { c.remove(); answer(l); } };
         }));
         input.focus();
-      });
-    });
+      })();
   }
 
   function answer(text) {
@@ -67,11 +73,12 @@
 
   function toForm(isBooking) {
     close();
-    if (isBooking && document.getElementById('mc-book')) {
+    if (isBooking && document.getElementById('book')) {
       var a = document.createElement('a'); a.href = '#book'; a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
       var bm = document.querySelector('#mc-book [name=message]'); if (bm && !bm.value) bm.value = request; return;
     }
-    var f = document.getElementById('mc-contact'); if (!f) { location.href = '/contact'; return; }
+    var f = document.getElementById('mc-contact');
+    if (!f) { location.href = '/contact?msg=' + encodeURIComponent(request) + '#mc-contact'; return; }
     if (!f.message.value) f.message.value = request;
     f.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () { f.name.focus({ preventScroll: true }); }, 500);
@@ -82,9 +89,9 @@
     bubble('Opening WhatsApp… just press <b>Send</b> there and we will reply as soon as possible. 💬');
   }
 
-  function open(e) { e.preventDefault(); box.hidden = false; if (!started) start(); else if (!inputForm.hidden) input.focus(); }
+  function open(e) { e.preventDefault(); trigger = e.currentTarget; mode = trigger.getAttribute('data-wa-chat') || 'contact'; box.hidden = false; if (!started) start(); else if (!inputForm.hidden) input.focus(); }
   function close() { box.hidden = true; trigger.focus({ preventScroll: true }); }
-  trigger.addEventListener('click', open);
+  [].forEach.call(triggers, function (t) { t.addEventListener('click', open); });
   box.querySelector('.mc-chat-x').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
   inputForm.addEventListener('submit', function (e) { e.preventDefault(); var c = body.querySelector('.mc-chips'); if (c) c.remove(); answer(input.value); });
