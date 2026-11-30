@@ -66,10 +66,10 @@
     typing(function () {
       bubble('Thank you! 🙏 So the right person can handle it, please send your request through our ' + (isBooking ? 'booking' : 'contact') + ' form. It only takes a minute.');
       typing(function () {
-        bubble('In a hurry? You can continue right here on WhatsApp instead.');
+        bubble('In a hurry or an emergency? A member of our staff will continue with you on WhatsApp.');
         chips([
           { label: isBooking ? 'Open the booking form' : 'Fill the contact form', cls: 'mc-chip-main', go: toForm.bind(null, isBooking) },
-          { label: 'I’m in a hurry – continue on WhatsApp', cls: 'mc-chip-wa', go: toWhatsApp }
+          { label: 'Urgent – chat with a staff member on WhatsApp', cls: 'mc-chip-wa', go: toWhatsApp }
         ]);
       });
     });
