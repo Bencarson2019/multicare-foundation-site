@@ -16,3 +16,6 @@
 .i3PoXe,.Kk06A,.iWs3gf,.Wdnjke,.dZA9kd{display:none!important}
 .mc-copy{background:#7a1f4e;color:#fff;text-align:center;font:14px/1.5 Lato,Arial,sans-serif;padding:14px 16px;letter-spacing:.2px}
 input[aria-label="Search this site"]{display:none!important}
+.mc-social{display:flex;justify-content:center;gap:14px;margin-bottom:10px}
+.mc-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff!important;transition:background .2s}
+.mc-social a:hover,.mc-social a:focus-visible{background:rgba(255,255,255,.3)}
