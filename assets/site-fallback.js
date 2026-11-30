@@ -46,6 +46,13 @@
       show(0);
     });
 
+    // Header: solid background once the page is scrolled (as on Google Sites)
+    var bar = document.querySelector('.fktJzd.fOU46b');
+    if (bar) {
+      var onScroll = function () { bar.classList.toggle('fOU46b', window.scrollY < 10); };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    }
+
     // Phone menu (hamburger)
     var burger = document.getElementById('s9iPrd');
     var side = document.getElementById('yuynLe');

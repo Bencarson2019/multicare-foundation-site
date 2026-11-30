@@ -12,3 +12,7 @@
 .mc-logo{width:40px;height:40px;flex:0 0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .mc-logo-sm{width:28px;height:28px;filter:none;vertical-align:middle;margin-right:10px}
 @media (max-width:767px){.GAuSPc .mc-logo{width:30px;height:30px;margin-left:20px}}
+/* search removed (Google Sites search does not work off Google), Google's page-info button hidden */
+.i3PoXe,.Kk06A,.iWs3gf,.Wdnjke,.dZA9kd{display:none!important}
+.mc-copy{background:#7a1f4e;color:#fff;text-align:center;font:14px/1.5 Lato,Arial,sans-serif;padding:14px 16px;letter-spacing:.2px}
+input[aria-label="Search this site"]{display:none!important}
