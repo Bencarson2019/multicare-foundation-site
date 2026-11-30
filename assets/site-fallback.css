@@ -24,3 +24,6 @@ input[aria-label="Search this site"]{display:none!important}
 .mc-social a[data-social=instagram]{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}
 .mc-social a[data-social=linkedin]{background:#0A66C2}
 .mc-social a:hover,.mc-social a:focus-visible{filter:brightness(1.12);box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.mc-ico{vertical-align:middle;margin-right:8px;position:relative;top:-1px}
+.mc-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mc-ico-gm{background:#fff;border-radius:6px}
