@@ -8,3 +8,7 @@
 .gs-fallback #yuynLe.gs-fallback-open .Zjiec{font-weight:500;border-bottom:1px solid #e0e0e0}
 .gs-fallback .mr3rhf:hover [jsname=VfNHU],.gs-fallback .mr3rhf:hover [jsname=OCpkoe],.gs-fallback .mr3rhf:focus-within [jsname=VfNHU],.gs-fallback .mr3rhf:focus-within [jsname=OCpkoe]{display:block!important;opacity:.9!important;visibility:visible!important;z-index:3!important}
 .gs-fallback .mr3rhf [jsname=VfNHU],.gs-fallback .mr3rhf [jsname=OCpkoe]{z-index:3}
+.GAuSPc{display:inline-flex!important;align-items:center;gap:10px;text-decoration:none!important}.GAuSPc .QTKDff{text-decoration:none!important}
+.mc-logo{width:40px;height:40px;flex:0 0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.mc-logo-sm{width:28px;height:28px;filter:none;vertical-align:middle;margin-right:10px}
+@media (max-width:767px){.GAuSPc .mc-logo{width:30px;height:30px;margin-left:20px}}
