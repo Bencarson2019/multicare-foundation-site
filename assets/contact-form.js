@@ -1,6 +1,6 @@
 (function () {
   var EMAIL = 'multicare79@gmail.com';      // where form emails go
-  var WHATSAPP = '237675739346';            // clinic WhatsApp number, digits only
+  var WHATSAPP = '237694465097';            // clinic WhatsApp number, digits only
   var form = document.getElementById('mc-contact');
   if (!form) return;
   var status = form.querySelector('.mc-status');

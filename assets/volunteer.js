@@ -1,7 +1,7 @@
 /* Home page "Volunteer with us" form: emails the request and opens WhatsApp with it filled in. */
 (function () {
   var EMAIL = 'multicare79@gmail.com';
-  var WHATSAPP = '237675739346';
+  var WHATSAPP = '237694465097';
   var form = document.getElementById('mc-volunteer');
   if (!form) return;
   var status = form.querySelector('.mc-status'), btn = form.querySelector('button[type=submit]');
@@ -23,7 +23,7 @@
     fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(); }); })
       .then(function () { form.reset(); say(wa ? 'Thank you for offering to help! Your request was sent. Please also press Send in WhatsApp.' : 'Thank you for offering to help! We will contact you soon.', 'ok'); })
-      .catch(function () { say('Email could not be sent right now.' + (wa ? ' Please press Send in the WhatsApp window that opened.' : ' Please message us on WhatsApp: +237 675 73 93 46.'), 'err'); })
+      .catch(function () { say('Email could not be sent right now.' + (wa ? ' Please press Send in the WhatsApp window that opened.' : ' Please message us on WhatsApp: +237 694 46 50 97.'), 'err'); })
       .then(function () { btn.disabled = false; });
   });
 })();

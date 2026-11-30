@@ -2,7 +2,7 @@
    Sends the booking by email (FormSubmit) and opens WhatsApp with it filled in. */
 (function () {
   var EMAIL = 'multicare79@gmail.com';
-  var WHATSAPP = '237675739346';
+  var WHATSAPP = '237694465097';
   var SERVICES = ['General Consultation', 'Maternal & Child Healthcare', 'Laboratory Services', 'Chronic Disease Management', 'Minor Procedures & First Aid', 'Community Health & Outreach', 'Other / Not sure'];
   var TIMES = ['Morning (8am – 12pm)', 'Afternoon (12pm – 4pm)', 'Evening (4pm – 7pm)'];
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; }
@@ -56,7 +56,7 @@
     fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(); }); })
       .then(function () { form.reset(); say(wa ? 'Thank you! Your request was sent. Please also press Send in WhatsApp.' : 'Thank you! Your request was sent. We will contact you to confirm.', 'ok'); })
-      .catch(function () { say('Email could not be sent right now.' + (wa ? ' Please press Send in the WhatsApp window that opened.' : ' Please message us on WhatsApp: +237 675 73 93 46.'), 'err'); })
+      .catch(function () { say('Email could not be sent right now.' + (wa ? ' Please press Send in the WhatsApp window that opened.' : ' Please message us on WhatsApp: +237 694 46 50 97.'), 'err'); })
       .then(function () { btn.disabled = false; });
   });
 })();
