@@ -18,9 +18,7 @@
     if (bad) { say('Please fill in the required fields.', 'err'); return; }
     var d = { name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(), service: form.service.value, message: form.message.value.trim() };
     var text = 'Hello Multicare, my name is ' + d.name + '.\nService: ' + d.service + '\nPhone: ' + d.phone + (d.email ? '\nEmail: ' + d.email : '') + '\n\n' + d.message;
-    // Open WhatsApp first, while the click still counts as the visitor's action (avoids popup blockers).
-    var wa = window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
-    if (wa) { try { wa.opener = null; } catch (x) {} }
+    var wa = null;
     btn.disabled = true; say('Sending…');
     var body = { _subject: 'New website message from ' + d.name, _template: 'table', _captcha: 'false', Name: d.name, Phone: d.phone, Email: d.email || '(not given)', Service: d.service, Message: d.message };
     if (d.email) body._replyto = d.email;

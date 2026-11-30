@@ -48,8 +48,7 @@
     if (bad) { say('Please fill in the required fields.', 'err'); return; }
     var d = { name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(), service: form.service.value, date: form.date.value, time: form.time.value, message: form.message.value.trim() };
     var text = 'Hello Multicare, I would like to book an appointment.\nName: ' + d.name + '\nService: ' + d.service + '\nDate: ' + d.date + '\nTime: ' + d.time + '\nPhone: ' + d.phone + (d.email ? '\nEmail: ' + d.email : '') + (d.message ? '\nNotes: ' + d.message : '');
-    var wa = window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
-    if (wa) { try { wa.opener = null; } catch (x) {} }
+    var wa = null;
     btn.disabled = true; say('Sending…');
     var body = { _subject: 'Appointment request: ' + d.name + ' (' + d.date + ')', _template: 'table', _captcha: 'false', Name: d.name, Phone: d.phone, Email: d.email || '(not given)', Service: d.service, 'Preferred date': d.date, 'Preferred time': d.time, Notes: d.message || '(none)' };
     if (d.email) body._replyto = d.email;
