@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/view/multicarefoundation", "destination": "/", "permanent": true },
+    { "source": "/view/multicarefoundation/home", "destination": "/", "permanent": true },
+    { "source": "/view/multicarefoundation/:page", "destination": "/:page", "permanent": true }
+  ]
+}
